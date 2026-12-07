@@ -2685,6 +2685,10 @@
     anim = null;
     clearSelection();
     hintMove = null;
+    hintUsed = 0;              // 저장된 판을 이어받으면 힌트·쿨다운도 새로 시작한다
+    hintNextAt = 0;
+    clearTimeout(hintTimer);
+    hintTimer = 0;
     resignCheckedAt = -1;
     vsHuman = p.vs === 'human';
     humanSide = vsHuman ? J.CHO : (p.side === 'H' ? J.HAN : J.CHO);
